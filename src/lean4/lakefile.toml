@@ -1,0 +1,20 @@
+name = "lambda_synthesis"
+version = "0.1.0"
+defaultTargets = ["LambdaSynthesis", "lambda_synthesis"]
+testDriver = "lambda_synthesis_tests"
+
+[[lean_lib]]
+name = "LambdaSynthesis"
+globs = ["LambdaSynthesis", "Parser.Lexer"]
+
+[[lean_exe]]
+name = "lambda_synthesis"
+root = "Main"
+
+[[lean_exe]]
+name = "lambda_synthesis_tests"
+root = "Tests"
+
+[[lean_exe]]
+name = "lambda_synthesis_parser_tests"
+root = "Tests.ParserTests"
