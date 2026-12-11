@@ -24,7 +24,7 @@ main = LambdaInterpreter
 -- name of executable
 executable = "lambda-synthesis"
 -- opts =
-sourcedir = "src"
+sourcedir = "src/idris"
 -- datadir =
 -- builddir =
 -- outputdir =

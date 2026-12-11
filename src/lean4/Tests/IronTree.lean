@@ -64,6 +64,21 @@ def elaborate (e : RawExpr) : Option TypedExpr :=
   match e with
   | RawExpr.natLit n => some ⟨Ty.nat, Expr.natLit n⟩
   | RawExpr.boolLit b => some ⟨Ty.bool, Expr.boolLit b⟩
+  | RawExpr.add (RawExpr.natLit a) (RawExpr.natLit b) =>  some ⟨Ty.nat, Expr.add (Sigma.snd (elaborateNat a)) (Sigma.snd (elaborateNat b))⟩
+--                let a_e := elaborateNat(a)
+  
+                --  match a_e with 
+                -- | some ⟨Ty.nat, ExprNatLit aa⟩ => do 
+                --        let b_e := elaborate(b) 
+                --        match b_e with 
+                --        | some ⟨Ty.nat, ExprNatLit bb⟩ => do
+                --          elaborateAdd(aa,bb)
+                --        |_ => node
+                -- | _=> none 
+
   | _ => none
 
 #eval (elaborate (.natLit 3)).map Sigma.fst
+
+#eval (elaborate (.add (.natLit 3) (.natLit 4))).map Sigma.fst
+
