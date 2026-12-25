@@ -97,3 +97,36 @@ def elaborate (e : RawExpr) : Option TypedExpr :=
 #eval (elaborate (.add (.add (.natLit 3) (.natLit 5)) (.add (.natLit 3) (.natLit 5)))).map Sigma.fst
 
 
+
+def  interpretTy  (t :Ty) : Type :=
+  match t with   
+  |Ty.nat => Nat
+  |Ty.bool => Bool
+
+#reduce interpretTy Ty.nat
+#reduce interpretTy Ty.bool
+
+
+def interpretAdd (addExpr : Expr Ty.nat) : Nat :=
+  match addExpr with
+    | Expr.add (.natLit a) (.natLit b) => a + b
+    | Expr.add a (.natLit b) => interpretAdd a  + b 
+    | Expr.add (.natLit a ) b  =>  a + interpretAdd  b
+    | Expr.natLit c => c 
+    | Expr.add  c   d  =>  interpretAdd c + interpretAdd d
+
+def interpret (expr : TypedExpr) : (interpretTy  expr.fst)  :=
+  match expr with 
+  | ⟨Ty.nat, Expr.natLit n ⟩ => n 
+  | ⟨Ty.bool, Expr.boolLit b⟩  => b
+  | ⟨Ty.nat, Expr.add a b⟩ => interpretAdd a + interpretAdd b 
+
+
+#eval (interpret ⟨Ty.nat, Expr.natLit 3⟩)  
+#eval (interpret ⟨Ty.bool, Expr.boolLit false ⟩)  
+#eval (interpret ⟨Ty.nat, Expr.add (.natLit 3) (.natLit 4) ⟩)  
+#eval (interpret ⟨Ty.nat, Expr.add (Expr.add (.natLit 1) (.natLit 2)) (.natLit 4) ⟩)  
+#eval (interpret ⟨Ty.nat, Expr.add (Expr.add (.natLit 1) (.natLit 2)) (Expr.add (.natLit 10) (.natLit 20)) ⟩)  
+
+
+
