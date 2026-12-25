@@ -5,6 +5,7 @@ inductive RawExpr where
   | natLit  : Nat → RawExpr
   | boolLit : Bool → RawExpr
   | add     : RawExpr → RawExpr → RawExpr
+  | cmp   : RawExpr → RawExpr → RawExpr
   deriving Repr
 
 
@@ -16,6 +17,8 @@ def e1 : RawExpr :=
 def e2 : RawExpr :=
   .add (.natLit 3) (.boolLit true)
 
+def e3: RawExpr :=
+  .cmp (.natLit 3) (.natLit 4)
 
 inductive Ty where
   | nat
